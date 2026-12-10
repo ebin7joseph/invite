@@ -116,8 +116,6 @@ h2{font:400 clamp(40px,10vw,64px)/1.1 var(--script);color:var(--ink);margin:.15e
 .parents{font-size:21px;font-weight:500}
 .house{font:400 17px var(--caps);letter-spacing:.03em;color:var(--ink-2);margin-top:10px;line-height:1.8}
 
-.photo-frame{max-width:520px;margin:0 auto;padding:12px;background:#fff;border:1px solid rgba(176,127,46,.4);box-shadow:0 20px 50px -24px rgba(60,40,10,.45)}
-.photo-frame img{display:block;width:100%;height:auto}
 
 .ev-title{font:400 clamp(40px,10vw,54px)/1.2 var(--script);color:var(--gold-d);margin:0;white-space:nowrap}
 .ev-time{font:500 clamp(30px,7vw,38px) var(--caps);letter-spacing:.03em;margin:10px 0 0}
@@ -161,16 +159,6 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
 <!-- shared symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="cross" viewBox="0 0 40 60">
-      <g fill="currentColor">
-        <rect x="18.8" y="8" width="2.4" height="46" rx="1"/><rect x="8" y="19.8" width="24" height="2.4" rx="1"/>
-        <circle cx="20" cy="5" r="2.3"/><circle cx="17.3" cy="7.8" r="2.1"/><circle cx="22.7" cy="7.8" r="2.1"/>
-        <circle cx="20" cy="57" r="2.3"/><circle cx="17.3" cy="54.2" r="2.1"/><circle cx="22.7" cy="54.2" r="2.1"/>
-        <circle cx="5" cy="21" r="2.3"/><circle cx="7.8" cy="18.3" r="2.1"/><circle cx="7.8" cy="23.7" r="2.1"/>
-        <circle cx="35" cy="21" r="2.3"/><circle cx="32.2" cy="18.3" r="2.1"/><circle cx="32.2" cy="23.7" r="2.1"/>
-        <path d="M20 16.5l4.5 4.5-4.5 4.5-4.5-4.5z"/>
-      </g>
-    </symbol>
     <symbol id="orn" viewBox="0 0 44 44">
       <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
         <path d="M3 41V12Q3 3 12 3h29"/><path d="M9 41V17q0-8 8-8h24" opacity=".6"/>
@@ -234,13 +222,6 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
     <div class="card rv" data-person="groom"></div>
     <div class="card rv" data-person="bride"></div>
   </div>
-</section>
-
-<!-- ============ PHOTO (removed if photo.jpg is missing) ============ -->
-<section class="block" id="photoSec">
-  <div class="kicker rv">Two hearts, one journey</div>
-  <h2 class="rv">Together, always</h2>
-  <div class="photo-frame rv"><img src="photo.jpg" alt="Ebin and Christeena" loading="lazy" onerror="document.getElementById('photoSec').remove()"></div>
 </section>
 
 <!-- ============ EVENT ============ -->
