@@ -79,8 +79,8 @@ svg{display:block}
 body.opened .ltr{opacity:1;transform:none;filter:none}
 .hero .event,.hero .names-big .amp{background:linear-gradient(100deg,var(--gold-d) 35%,#f3dc9c 50%,var(--gold-d) 65%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-.cue{position:absolute;z-index:3;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,253,248,.75);border:1px solid rgba(176,127,46,.45);border-radius:30px;padding:8px 18px;font:500 15px var(--caps);letter-spacing:.03em;color:var(--ink-2);text-decoration:none}
-.cue span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+.cue{position:absolute;z-index:3;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,253,248,.75);border:1px solid rgba(176,127,46,.45);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:var(--gold-d)}
+.cue svg{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
 
 /* ---------- sections ---------- */
@@ -240,7 +240,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
     <div class="invite">invite you to celebrate their</div>
     <div class="hero-evs" id="heroEvs"></div>
   </div>
-  <a class="cue" href="#invite"><span>&#8964;</span> Scroll</a>
+  <a class="cue" href="#invite" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
 </header>
 
 <!-- ============ INVITATION ============ -->
