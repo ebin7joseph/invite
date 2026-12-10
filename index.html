@@ -16,21 +16,21 @@
 <meta name="theme-color" content="#f3dfd5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
   --gold:#b07f2e;--gold-d:#7d5a1e;--gold-l:#e9cf96;
   --ink:#2b2622;--ink-2:#6a5d55;--paper:#fffaf3;--cream:#f8efe6;
   --sky1:#f3dfd5;--sky2:#f8ebe2;--sky3:#fcf6ee;
-  --serif:'Cormorant Garamond',Georgia,serif;--caps:'Cinzel',serif;--script:'Great Vibes',cursive;
+  --serif:'Cormorant Garamond',Georgia,serif;--caps:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes',cursive;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;font-variant-numeric:lining-nums!important}
 html{scroll-behavior:smooth}
 body{margin:0;font:400 19px/1.55 var(--serif);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden;height:100svh}
 a{color:inherit}
 svg{display:block}
-.caps{font-family:var(--caps);letter-spacing:.22em;text-transform:uppercase}
+.caps{font-family:var(--caps);letter-spacing:.03em}
 .script{font-family:var(--script);font-weight:400}
 .amp{font-family:var(--script);color:var(--gold)}
 
@@ -44,11 +44,11 @@ svg{display:block}
 #seal-screen.open .side.r{transform:translateX(105%)}
 #seal-screen .content{position:relative;z-index:2;padding:0 20px;transition:opacity .6s,transform 1s}
 #seal-screen.open .content{opacity:0;transform:scale(1.08)}
-.overline{font-size:clamp(10px,2.6vw,13px);color:var(--ink-2)}
-.names-big{font-family:var(--caps);font-weight:400;font-size:clamp(30px,7.4vw,64px);letter-spacing:.08em;margin:.25em 0 .2em;line-height:1.15}
+.overline{font-size:clamp(15px,3.8vw,18px);font-style:italic;color:var(--ink-2)}
+.names-big{font-family:var(--caps);font-weight:400;font-size:clamp(30px,7.4vw,64px);letter-spacing:.03em;margin:.25em 0 .2em;line-height:1.15}
 .names-big .amp{font-size:1.05em;padding:0 .15em;letter-spacing:0}
 @media(max-width:600px){.names-big>span{display:block}.names-big .amp{font-size:.8em;line-height:1}}
-.date-line{font-family:var(--caps);font-size:clamp(11px,3vw,14px);letter-spacing:.32em;color:var(--ink-2)}
+.date-line{font-family:var(--caps);font-size:clamp(15px,4vw,18px);letter-spacing:.03em;color:var(--ink-2)}
 .seal-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,3vw,36px);margin:34px 0 14px}
 #seal{background:none;border:0;padding:0;cursor:pointer;width:clamp(124px,32vw,156px);filter:drop-shadow(0 10px 12px rgba(90,10,15,.35));transition:transform .3s}
 #seal:hover,#seal:focus-visible{transform:scale(1.05) rotate(-3deg)}
@@ -57,111 +57,93 @@ svg{display:block}
 .cross-ico{width:26px;margin:0 auto 14px;color:var(--gold)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3))}
-.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
-.hero .text{position:relative;z-index:2;text-align:center;padding:clamp(56px,11vh,110px) 20px 0}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,rgba(243,223,213,.6),rgba(248,239,230,0))}
+.hero .text{position:relative;z-index:2;text-align:center;padding:clamp(40px,7vh,90px) 20px 18px}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(250,242,232,.5),rgba(250,242,232,.72)),url(hero.jpg) 50% 42%/cover;filter:sepia(.85) contrast(.85);transform:scale(1.3);transform-origin:50% 55%}
 .hero .together{font-style:italic;font-size:clamp(17px,4.4vw,22px);color:var(--ink-2)}
 .hero .names-big{font-size:clamp(34px,8.6vw,72px)}
+#seal-screen .names-big,.hero .names-big,.closing .names-big{font-family:var(--script);letter-spacing:0;font-size:clamp(40px,12vw,96px);line-height:1.2;white-space:nowrap}
+#seal-screen .names-big>span,.hero .names-big>span,.closing .names-big>span{display:inline}
+#seal-screen .names-big .amp,.hero .names-big .amp,.closing .names-big .amp{font-size:1em;padding:0 .08em}
 .hero .invite{font-size:clamp(16px,4vw,20px);color:var(--ink-2);margin-top:4px}
 .hero .event{font-family:var(--script);font-size:clamp(36px,9vw,56px);color:var(--gold-d);line-height:1.1;margin:.1em 0}
-.hero-evs{display:flex;justify-content:center;align-items:center;gap:clamp(4px,3vw,34px);margin-top:4px}
-.hero-evs .event{font-size:clamp(28px,7.2vw,50px);white-space:nowrap}
-.hero-evs .amp{font-size:clamp(28px,6vw,40px)}
+.hero-evs{display:flex;justify-content:center;align-items:baseline;gap:clamp(12px,3vw,34px);margin-top:clamp(10px,2.4vw,18px)}
+.hero-evs .event{font-size:clamp(23px,6vw,50px);white-space:nowrap;line-height:1.35}
+.hero-evs .amp{font-size:clamp(24px,5.4vw,40px);margin-right:.3em}
 .datebox{display:flex;flex-direction:column;align-items:center;font-family:var(--caps);color:var(--ink)}
 .datebox .d{font-size:clamp(30px,7vw,42px);line-height:1.1}
-.datebox small{font-size:clamp(9px,2.4vw,12px);letter-spacing:.22em}
-.cd-label{font:500 12px var(--caps);letter-spacing:.24em;color:var(--gold-d);margin-top:34px}
-.drift{animation:drift var(--dur) linear infinite;animation-delay:var(--del)}
-@keyframes drift{from{transform:translateX(-500px)}to{transform:translateX(1500px)}}
-.canopy{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--dur) ease-in-out infinite;animation-delay:var(--del)}
-.bell{transform-box:fill-box;transform-origin:50% 0;animation:ring 7s ease-in-out infinite}
-@keyframes ring{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(16deg)}80%{transform:rotate(-14deg)}85%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}
-/* couple */
-.couple{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
-@keyframes breathe{50%{transform:scaleY(1.008)}}
-.veil{transform-box:fill-box;transform-origin:40% 0;animation:veil 5s ease-in-out infinite}
-@keyframes veil{0%,100%{transform:rotate(0) skewX(0)}50%{transform:rotate(1.8deg) skewX(-2deg)}}
-.pallu{transform-box:fill-box;transform-origin:20% 0;animation:veil 4s ease-in-out infinite -1s}
-.head-g{transform-box:fill-box;transform-origin:50% 100%;animation:nod 6s ease-in-out infinite}
-@keyframes nod{50%{transform:rotate(3deg)}}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}
-.eyes.b{animation:none}
-@keyframes blink{0%,93%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.heart{opacity:0;transform-box:fill-box;transform-origin:center;animation:heart 6s ease-out infinite}
-.heart.h2{animation-delay:-2s}.heart.h3{animation-delay:-4s}
-@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.9}100%{opacity:0;transform:translate(14px,-70px) scale(1.1)}}
+.datebox small{font-size:clamp(13px,3.4vw,16px);letter-spacing:.03em}
+.cd-label{font:500 16px var(--caps);letter-spacing:.03em;color:var(--gold-d);margin-top:34px}
 /* names: letters fade in, script titles shimmer */
 .ltr{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .8s,transform .8s,filter .8s}
 body.opened .ltr{opacity:1;transform:none;filter:none}
 .hero .event,.hero .names-big .amp{background:linear-gradient(100deg,var(--gold-d) 35%,#f3dc9c 50%,var(--gold-d) 65%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-.flower{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--dur) ease-in-out infinite;animation-delay:var(--del)}
-@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-.cue{position:absolute;z-index:3;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,253,248,.75);border:1px solid rgba(176,127,46,.45);border-radius:30px;padding:8px 18px;font:500 11px var(--caps);letter-spacing:.25em;color:var(--ink-2);text-decoration:none}
+.cue{position:absolute;z-index:3;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,253,248,.75);border:1px solid rgba(176,127,46,.45);border-radius:30px;padding:8px 18px;font:500 15px var(--caps);letter-spacing:.03em;color:var(--ink-2);text-decoration:none}
 .cue span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
 
 /* ---------- sections ---------- */
-main{position:relative}
+main{position:relative;z-index:1}
 .block{padding:clamp(70px,12vw,120px) 20px;text-align:center}
-.block.alt{background:var(--paper)}
-.kicker{font:500 12px var(--caps);letter-spacing:.32em;color:var(--gold-d);text-transform:uppercase}
+.block.alt{background:rgba(255,250,243,.55)}
+.kicker{font:500 16px var(--caps);letter-spacing:.03em;color:var(--gold-d)}
 h2{font:400 clamp(40px,10vw,64px)/1.1 var(--script);color:var(--ink);margin:.15em 0 .4em}
 .sprig{width:260px;height:26px;margin:22px auto;color:var(--gold)}
-.lead{max-width:620px;margin:0 auto;font-size:clamp(19px,4.6vw,23px)}
+.lead{max-width:620px;margin:0 auto;text-wrap:balance;font-size:clamp(19px,4.6vw,23px)}
 .deo{font-style:italic;color:var(--ink-2)}
-.verse{max-width:640px;margin:0 auto;font-style:italic;font-size:clamp(22px,5.4vw,30px);line-height:1.45;color:var(--ink)}
+.verse{max-width:640px;margin:0 auto;text-wrap:balance;font-style:italic;font-size:clamp(22px,5.4vw,30px);line-height:1.45;color:var(--ink)}
 .verse .w{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(3px);transition:opacity .7s,transform .7s,filter .7s}
 .verse.in .w{opacity:1;transform:none;filter:none}
-.ref{font:500 12px var(--caps);letter-spacing:.3em;color:var(--gold-d);margin-top:16px}
+.ref{font:500 16px var(--caps);letter-spacing:.03em;color:var(--gold-d);margin-top:16px}
 
 .card{position:relative;max-width:440px;margin:0 auto;background:var(--paper);padding:44px 28px;border:1px solid rgba(176,127,46,.35);box-shadow:0 12px 40px -18px rgba(90,60,20,.25);outline:1px solid rgba(176,127,46,.25);outline-offset:-9px}
 .block.alt .card{background:#fff}
 .card .orn{position:absolute;width:44px;height:44px;color:var(--gold)}
 .card .orn.tl{top:4px;left:4px}.card .orn.tr{top:4px;right:4px;transform:scaleX(-1)}
 .card .orn.bl{bottom:4px;left:4px;transform:scaleY(-1)}.card .orn.br{bottom:4px;right:4px;transform:scale(-1)}
-.grid2{display:grid;gap:28px;max-width:940px;margin:0 auto}
+.grid2{display:grid;gap:28px;max-width:900px;margin:0 auto}
+.grid2 .card{max-width:none;width:100%;margin:0}
 @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
-.role{font:500 12px var(--caps);letter-spacing:.3em;color:var(--gold-d)}
+.role{font:500 16px var(--caps);letter-spacing:.03em;color:var(--gold-d)}
 .pname{font:400 clamp(48px,12vw,64px)/1.1 var(--script);margin:.15em 0 0}
 .of{font-style:italic;color:var(--ink-2);margin:14px 0 2px}
 .parents{font-size:21px;font-weight:500}
-.house{font:400 13px var(--caps);letter-spacing:.14em;color:var(--ink-2);margin-top:10px;line-height:1.8}
+.house{font:400 17px var(--caps);letter-spacing:.03em;color:var(--ink-2);margin-top:10px;line-height:1.8}
 
 .photo-frame{max-width:520px;margin:0 auto;padding:12px;background:#fff;border:1px solid rgba(176,127,46,.4);box-shadow:0 20px 50px -24px rgba(60,40,10,.45)}
 .photo-frame img{display:block;width:100%;height:auto}
 
-.ev-title{font:400 clamp(44px,11vw,60px)/1.1 var(--script);color:var(--gold-d);margin:0}
-.ev-time{font:500 clamp(30px,7vw,38px) var(--caps);letter-spacing:.08em;margin:10px 0 0}
-.ev-date{font:500 13px var(--caps);letter-spacing:.24em;color:var(--ink-2)}
+.ev-title{font:400 clamp(40px,10vw,54px)/1.2 var(--script);color:var(--gold-d);margin:0;white-space:nowrap}
+.ev-time{font:500 clamp(30px,7vw,38px) var(--caps);letter-spacing:.03em;margin:10px 0 0}
+.ev-date{font:500 17px var(--caps);letter-spacing:.03em;color:var(--ink-2)}
 .ev-venue{font-size:23px;font-weight:600;margin-top:22px;line-height:1.3}
-.ev-place{font:400 13px var(--caps);letter-spacing:.2em;color:var(--ink-2)}
+.ev-place{font:400 17px var(--caps);letter-spacing:.03em;color:var(--ink-2)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--gold);border-radius:30px;font:500 11px var(--caps);letter-spacing:.2em;text-decoration:none;color:var(--gold-d);background:transparent;transition:background .25s,color .25s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--gold);border-radius:30px;font:500 15px var(--caps);letter-spacing:.03em;text-decoration:none;color:var(--gold-d);background:transparent;transition:background .25s,color .25s}
 .btn:hover,.btn:focus-visible{background:var(--gold);color:#fff}
 .btn svg{width:14px;height:14px}
 .recep{margin-top:30px;padding-top:24px;border-top:1px solid rgba(176,127,46,.3)}
-.recep .kicker{font-size:11px}
+.recep .kicker{font-size:15px}
 .recep .ev-venue{margin-top:8px}
 
 .cd{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin-top:26px}
 .cd div{min-width:clamp(64px,18vw,92px);padding:16px 6px 12px;background:var(--paper);border:1px solid rgba(176,127,46,.35)}
 .cd b{display:block;font:500 clamp(28px,8vw,42px)/1 var(--caps);color:var(--ink)}
-.cd span{font:500 10px var(--caps);letter-spacing:.24em;color:var(--ink-2)}
+.cd span{font:500 14px var(--caps);letter-spacing:.03em;color:var(--ink-2)}
 .cd-msg{font-style:italic;font-size:24px;margin-top:20px}
 
-.closing{padding:clamp(80px,14vw,130px) 20px 60px;text-align:center;background:linear-gradient(180deg,var(--cream),#f1e1d3)}
-.closing .names-big{font-size:clamp(30px,8vw,52px)}
+.closing{padding:clamp(80px,14vw,130px) 20px 60px;text-align:center;background:linear-gradient(180deg,rgba(241,225,211,0),rgba(241,225,211,.7))}
 .wishes{margin-top:34px;font-style:italic;color:var(--ink-2)}
-.wishes b{display:block;font:500 15px var(--caps);letter-spacing:.2em;font-style:normal;color:var(--ink);margin-top:6px}
-.phones{margin-top:18px;font:500 14px var(--caps);letter-spacing:.14em}
+.wishes b{display:block;font:500 19px var(--caps);letter-spacing:.03em;font-style:normal;color:var(--ink);margin-top:6px}
+.phones{margin-top:18px;font:500 18px var(--caps);letter-spacing:.03em}
 .phones a{text-decoration:none;border-bottom:1px solid rgba(176,127,46,.5)}
-footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter-spacing:.32em;color:var(--gold-d);background:#f1e1d3}
+footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter-spacing:.03em;color:var(--gold-d);background:rgba(241,225,211,.7)}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
 .rv.in{opacity:1;transform:none}
 
-#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
@@ -175,8 +157,14 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="cross" viewBox="0 0 40 60">
-      <path fill="currentColor" d="M17 4h6v14h12v6H23v24h-6V24H5v-6h12z"/>
-      <path fill="none" stroke="currentColor" stroke-width="1.6" d="M8 54q12-7 24 0M12 58q8-4 16 0"/>
+      <g fill="currentColor">
+        <rect x="18.8" y="8" width="2.4" height="46" rx="1"/><rect x="8" y="19.8" width="24" height="2.4" rx="1"/>
+        <circle cx="20" cy="5" r="2.3"/><circle cx="17.3" cy="7.8" r="2.1"/><circle cx="22.7" cy="7.8" r="2.1"/>
+        <circle cx="20" cy="57" r="2.3"/><circle cx="17.3" cy="54.2" r="2.1"/><circle cx="22.7" cy="54.2" r="2.1"/>
+        <circle cx="5" cy="21" r="2.3"/><circle cx="7.8" cy="18.3" r="2.1"/><circle cx="7.8" cy="23.7" r="2.1"/>
+        <circle cx="35" cy="21" r="2.3"/><circle cx="32.2" cy="18.3" r="2.1"/><circle cx="32.2" cy="23.7" r="2.1"/>
+        <path d="M20 16.5l4.5 4.5-4.5 4.5-4.5-4.5z"/>
+      </g>
     </symbol>
     <symbol id="orn" viewBox="0 0 44 44">
       <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
@@ -227,7 +215,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
               <g filter="url(#emboss)" fill="#a51a25" stroke="#a51a25">
                 <circle cx="80" cy="80" r="44" fill="none" stroke-width="1.6"/>
                 <path stroke="none" d="M78.6 44h2.8v6h5v2.6h-5v8h-2.8v-8h-5V50h5z"/>
-                <text x="80" y="93" text-anchor="middle" stroke="none" font-family="Cinzel, serif" font-size="26" font-weight="600">E<tspan font-family="Great Vibes, cursive" font-size="22" font-weight="400" dx="1" dy="-1">&amp;</tspan><tspan dx="1" dy="1">C</tspan></text>
+                <text x="80" y="93" text-anchor="middle" stroke="none" font-family="Cormorant Garamond, serif" font-size="26" font-weight="600">E<tspan font-family="Great Vibes, cursive" font-size="22" font-weight="400" dx="1" dy="-1">&amp;</tspan><tspan dx="1" dy="1">C</tspan></text>
                 <g fill="none" stroke-width="1.2" stroke-linecap="round"><path d="M76 112q-16-2-22-16M84 112q16-2 22-16"/></g>
                 <g stroke="none"><ellipse cx="57" cy="99" rx="5" ry="2" transform="rotate(-60 57 99)"/><ellipse cx="62" cy="106" rx="5" ry="2" transform="rotate(-35 62 106)"/><ellipse cx="69" cy="110" rx="5" ry="2" transform="rotate(-15 69 110)"/>
                   <ellipse cx="103" cy="99" rx="5" ry="2" transform="rotate(60 103 99)"/><ellipse cx="98" cy="106" rx="5" ry="2" transform="rotate(35 98 106)"/><ellipse cx="91" cy="110" rx="5" ry="2" transform="rotate(15 91 110)"/></g>
@@ -244,106 +232,6 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
 <main>
 <!-- ============ HERO ============ -->
 <header class="hero" id="hero">
-  <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="dayS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efd9cf"/><stop offset=".6" stop-color="#f7e7dd"/><stop offset="1" stop-color="#fcf3e8"/></linearGradient>
-      <linearGradient id="lawnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6bb98"/><stop offset="1" stop-color="#97a27d"/></linearGradient>
-      <linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#f1e6d7"/></linearGradient>
-    </defs>
-    <rect width="1200" height="800" fill="url(#dayS)"/>
-    <g id="skyClouds"></g>
-    <path fill="#c9c7aa" opacity=".7" d="M-60 660Q0 610 60 640T170 620T290 645T400 615T520 640T640 610T760 640T880 615T1000 642T1120 618T1260 640V740H-60Z"/>
-    <g class="church">
-      <g id="towerL">
-        <path fill="#b87a5a" d="M434 502L471 458 508 502z"/>
-        <path fill="none" stroke="#c9a24a" stroke-width="3.5" stroke-linecap="round" d="M471 458V432M462 442H480"/>
-        <rect x="440" y="500" width="62" height="222" fill="url(#wallG)" stroke="#dccab2"/>
-        <rect x="436" y="498" width="70" height="6" fill="#e9d8b8"/>
-        <path fill="#6b5a52" d="M456 566v-24a15 15 0 0 1 30 0v24z"/>
-        <path class="bell" fill="#c9a24a" d="M471 540q-8 0-9 14h18q-1-14-9-14zM469 554h4v3h-4z"/>
-        <rect x="436" y="566" width="70" height="5" fill="#e9d8b8"/>
-        <path fill="#e8d7bf" stroke="#d2bd9d" d="M461 650v-22a10 10 0 0 1 20 0v22z"/>
-      </g>
-      <use href="#towerL" transform="translate(1200 0) scale(-1 1)"/>
-      <rect x="500" y="560" width="200" height="162" fill="url(#wallG)" stroke="#dccab2"/>
-      <path fill="#fffaf3" stroke="#dccab2" d="M494 562L600 476 706 562z"/>
-      <path fill="none" stroke="#c9a24a" stroke-width="3" stroke-linejoin="round" d="M494 562L600 476 706 562"/>
-      <path fill="none" stroke="#c9a24a" stroke-width="4" stroke-linecap="round" d="M600 476V440M589 452H611"/>
-      <circle cx="600" cy="532" r="17" fill="#e8d7bf" stroke="#c9a24a" stroke-width="2"/>
-      <path fill="none" stroke="#c9a24a" stroke-width="1" d="M600 515v34M583 532h34M588 520l24 24M612 520l-24 24"/>
-      <rect x="500" y="598" width="200" height="6" fill="#efe2cf"/>
-      <rect x="500" y="560" width="8" height="162" fill="#f3eadc"/><rect x="692" y="560" width="8" height="162" fill="#eadfcd"/>
-      <path fill="#e8d7bf" stroke="#d2bd9d" d="M524 660v-30a11 11 0 0 1 22 0v30zM654 660v-30a11 11 0 0 1 22 0v30z"/>
-      <path fill="#7a5a48" d="M574 722v-58a26 26 0 0 1 52 0v58z"/>
-      <path fill="none" stroke="#c9a24a" stroke-width="2.5" d="M570 722v-58a30 30 0 0 1 60 0v58M600 640v82"/>
-      <rect x="478" y="720" width="244" height="8" fill="#ece2d3"/><rect x="462" y="728" width="276" height="8" fill="#e3d7c6"/>
-    </g>
-    <rect x="-60" y="732" width="1320" height="90" fill="url(#lawnG)"/>
-    <path fill="#efe4d3" d="M572 736h56l70 84H502z"/>
-    <g id="trees"></g>
-    <g>
-      <g transform="translate(600 796) scale(1.12)">
-        <g class="couple">
-          <ellipse cx="-2" cy="0" rx="70" ry="7" fill="#5d6b4a" opacity=".35"/>
-          <!-- groom -->
-          <path fill="#f4f0e8" stroke="#ddd5c6" stroke-width=".8" d="M-47-128l2 125h18l5-82 4 82h18l2-125z"/>
-          <path fill="none" stroke="#ddd5c6" stroke-width=".8" d="M-36-118v110M-8-118v110"/>
-          <ellipse cx="-36" cy="-2" rx="11" ry="4" fill="#1b181d"/><ellipse cx="-8" cy="-2" rx="11" ry="4" fill="#1b181d"/>
-          <path fill="#6e2a3c" d="M-50-214q-13 30-11 58h12q0-27 6-52z"/>
-          <path fill="#a8704f" d="M-60-158q-3 22 0 36h9q1-16 2-36z"/>
-          <circle cx="-55" cy="-119" r="5.6" fill="#a8704f"/>
-          <path fill="#6e2a3c" d="M-52-216q30-12 60 0l2 86q-32 6-64 0z"/>
-          <path fill="#7f3449" d="M-35-224l13 11-2-14zM-9-224l-13 11 2-14z"/>
-          <path fill="none" stroke="#561f2e" stroke-width="1" d="M-22-213v82M-30-200q-8 18-6 60"/>
-          <g fill="#f3e3e6"><circle cx="-22" cy="-198" r="1"/><circle cx="-22" cy="-182" r="1"/><circle cx="-22" cy="-166" r="1"/><circle cx="-22" cy="-150" r="1"/></g>
-          <rect x="-48" y="-136" width="52" height="7" rx="1.5" fill="#1d1a1f"/><rect x="-25" y="-135.5" width="6" height="6" rx="1" fill="#c9c4bb"/>
-          <rect x="-28" y="-232" width="12" height="13" rx="4" fill="#966043"/>
-          <g class="head-g">
-            <ellipse cx="-38" cy="-246" rx="3" ry="5" fill="#966043"/><ellipse cx="-6" cy="-246" rx="3" ry="5" fill="#966043"/>
-            <ellipse cx="-22" cy="-248" rx="16" ry="19" fill="#a8704f"/>
-            <path fill="#1f1916" d="M-38-250q0 26 16 27 16-1 16-27-2 10-6 12-4-5-10-5t-10 5q-4-2-6-12z"/>
-            <path fill="#a8704f" d="M-29-236q7-4 14 0q-7 5-14 0z"/>
-            <path fill="#fff" d="M-26-235.5q4 2 8 0q-4 3-8 0z"/>
-            <g fill="#1f1916"><path d="M-39-252q-2-14 6-20 10-6 22 0 8 6 6 20-3-8-8-10-8 3-18 0-5 2-8 10z"/>
-              <circle cx="-33" cy="-266" r="5"/><circle cx="-25" cy="-269" r="5.5"/><circle cx="-16" cy="-268" r="5"/><circle cx="-9" cy="-263" r="4.5"/><circle cx="-38" cy="-260" r="4"/></g>
-            <g class="eyes"><ellipse cx="-28" cy="-250" rx="1.7" ry="2.1" fill="#1f1916"/><ellipse cx="-16" cy="-250" rx="1.7" ry="2.1" fill="#1f1916"/></g>
-            <path fill="none" stroke="#1f1916" stroke-width="1.4" stroke-linecap="round" d="M-31-256h6M-19-256h6"/>
-          </g>
-          <!-- bride -->
-          <path fill="#1f1916" d="M4-222q-14 22-10 52-7 18 1 40 9 5 14-5l23 0q6 10 14 4 8-22 0-44 4-30-12-50z"/>
-          <path fill="#7a2638" d="M6-191q14-8 28 0l2 14q6 86 14 171h-60q8-85 14-171z"/>
-          <g fill="#d4a73f"><circle cx="12" cy="-150" r="1.3"/><circle cx="28" cy="-160" r="1.3"/><circle cx="20" cy="-120" r="1.3"/><circle cx="8" cy="-95" r="1.3"/><circle cx="32" cy="-100" r="1.3"/><circle cx="18" cy="-70" r="1.3"/><circle cx="38" cy="-60" r="1.3"/><circle cx="4" cy="-45" r="1.3"/><circle cx="26" cy="-35" r="1.3"/><circle cx="42" cy="-22" r="1.3"/><circle cx="10" cy="-18" r="1.3"/></g>
-          <path fill="none" stroke="#c9a24a" stroke-width="4" d="M-9-9h58"/><path fill="none" stroke="#d4a73f" stroke-width="1" stroke-dasharray="2 3" d="M-9-15h58"/>
-          <path fill="#6a1f30" stroke="#c9a24a" stroke-width="2" d="M5-190q-12 52-8 116l11 2q-3-62 6-112z"/>
-          <path class="pallu" fill="#6a1f30" stroke="#c9a24a" stroke-width="2" d="M6-190q20 22 30 58l-8 6q-10-30-28-54z"/>
-          <path fill="#b98260" d="M8-176q-4 22 4 38l7-3q-6-14-3-33z"/>
-          <path fill="#b98260" d="M33-176q4 22-6 38l-6-4q8-14 4-32z"/>
-          <circle cx="16" cy="-138" r="5" fill="#b98260"/><circle cx="24" cy="-139" r="5" fill="#b98260"/>
-          <path fill="none" stroke="#d4a73f" stroke-width="1.6" d="M11-141q2 4 6 3"/>
-          <rect x="14" y="-200" width="11" height="12" rx="4" fill="#a8734f"/>
-          <path fill="none" stroke="#d4a73f" stroke-width="1.8" d="M13-193q7 9 14 0"/><circle cx="20" cy="-187" r="1.8" fill="#d4a73f"/>
-          <g class="head-b" transform="rotate(-9 20 -198)">
-            <ellipse cx="20" cy="-212" rx="14" ry="17" fill="#b98260"/>
-            <path fill="#1f1916" d="M5-210q-4-27 15-27 19 0 15 27-2-15-15-19-13 4-15 19z"/>
-            <path fill="#1f1916" d="M6-216q-8 12-5 30 3 12-2 22 8-2 9-14 1-14-2-38zM34-216q8 12 5 30-3 12 2 22-8-2-9-14-1-14 2-38z"/>
-            <circle cx="6" cy="-206" r="1.8" fill="#d4a73f"/><circle cx="34" cy="-206" r="1.8" fill="#d4a73f"/>
-            <g class="eyes b"><path fill="none" stroke="#1f1916" stroke-width="1.5" stroke-linecap="round" d="M12-213q3-2.5 6 0M22-213q3-2.5 6 0"/></g>
-            <path fill="#fff" stroke="#8f3f33" stroke-width="1" d="M15-204q5 4 10 0q-5 1-10 0z"/>
-            <circle cx="11" cy="-206" r="3" fill="#e08a7a" opacity=".4"/><circle cx="29" cy="-206" r="3" fill="#e08a7a" opacity=".4"/>
-          </g>
-          <!-- groom's hand on her far shoulder -->
-          <rect x="27" y="-183" width="7" height="4" rx="1" fill="#1d1a1f" transform="rotate(-20 30 -181)"/>
-          <ellipse cx="38" cy="-182" rx="7" ry="5" fill="#a8704f" transform="rotate(-25 38 -182)"/>
-          <g fill="#e3a99a">
-            <path class="heart" d="M-1-280c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z"/>
-            <path class="heart h2" d="M-1-280c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z"/>
-            <path class="heart h3" d="M-1-280c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z"/>
-          </g>
-        </g>
-      </g>
-      <g id="flowers"></g>
-    </g>
-  </svg>
   <div class="text">
     <div class="together">Together with their families</div>
     <div class="names-big"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></div>
@@ -519,61 +407,11 @@ const CONFIG = {
   cloud(L, -120, 40, 460, 230, 3); cloud(L, -160, 560, 720, 300, 11); cloud(L, 120, 720, 640, 300, 7); cloud(L, -80, 820, 520, 220, 19);
   cloud(R, 360, 150, 460, 230, 5); cloud(R, 20, 600, 720, 280, 13); cloud(R, -120, 760, 600, 260, 23); cloud(R, 240, 840, 520, 200, 29);
 
-  const sky = $('#skyClouds');
-  [[60, 40, 200, 64, 2, 90, -10], [700, 90, 160, 50, 8, 120, -60], [300, 300, 140, 40, 14, 150, -100], [900, 30, 220, 70, 21, 110, -30]]
-    .forEach(([x, y, w, h, s, dur, del]) => {
-      const g = el('g', { class: 'drift', style: `--dur:${dur}s;--del:${del}s` }, sky);
-      cloud(g, x - 500, y, w, h, s, ['#ecdcd2', '#fcf4ee', '#fffcf8']).setAttribute('opacity', '.6');
-    });
-
   /* ---------- seal edge ---------- */
   (() => { const r = rng(42); let d = ''; const N = 160;
     for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, rad = 69 + (r() - .5) * .5 + Math.sin(a * 5 + 2) * 2.2 + Math.sin(a * 9 + 1) * 1 + Math.max(0, Math.sin(a * 3 + .6)) ** 10 * 6;
       d += (i ? 'L' : 'M') + f1(80 + Math.cos(a) * rad) + ' ' + f1(80 + Math.sin(a) * rad); }
     $('#sealBlob').setAttribute('d', d + 'Z'); })();
-
-  /* ---------- flowering trees + hedges ---------- */
-  (() => { const r = rng(57), T = $('#trees');
-    function tree(x, y, size, seed) {
-      const rr = rng(seed), g = el('g', {}, T);
-      el('path', { d: `M${x - 6} ${y}q4-${size * .5} -2-${size * .9}h10q-4 ${size * .4} 4 ${size * .9}z`, fill: '#7a6450' }, g);
-      const c = el('g', { class: 'canopy', style: `--dur:${f1(5 + rr() * 2)}s;--del:${f1(-rr() * 5)}s` }, g);
-      const cy = y - size * .95;
-      for (let i = 0; i < 16; i++) el('circle', { cx: f1(x + (rr() - .5) * size * 1.3), cy: f1(cy + (rr() - .6) * size * .7), r: f1(size * (.22 + rr() * .16)),
-        fill: ['#6f7c55', '#7d8b5a', '#8a9a63', '#5e6b47'][Math.floor(rr() * 4)] }, c);
-      for (let i = 0; i < 40; i++) el('circle', { cx: f1(x + (rr() - .5) * size * 1.3), cy: f1(cy + (rr() - .6) * size * .7), r: f1(2 + rr() * 2.6),
-        fill: ['#f0c9bd', '#fffaf2', '#e3a99a', '#f6dccf'][Math.floor(rr() * 4)] }, c);
-    }
-    tree(150, 760, 190, 3); tree(1060, 765, 200, 9); tree(330, 745, 140, 5); tree(880, 745, 150, 11);
-    for (let i = 0; i < 14; i++) { const x = 470 + i * 20 + (i > 5 ? 130 : 0); if (x > 735) break;
-      el('circle', { cx: x, cy: 726, r: f1(12 + r() * 5), fill: i % 2 ? '#7d8b5a' : '#6f7c55' }, T);
-      el('circle', { cx: f1(x + (r() - .5) * 10), cy: f1(718 + r() * 6), r: 2.4, fill: ['#f0c9bd', '#fffaf2', '#ecd29b'][i % 3] }, T); }
-  })();
-
-  /* ---------- flowers that sway ---------- */
-  (() => { const r = rng(99), g = $('#flowers');
-    const cols = ['#e3a99a', '#f0c9bd', '#ecd29b', '#fffaf2', '#d99a9a'];
-    for (let i = 0; i < 34; i++) {
-      const x = 20 + i * 34.5 + (r() - .5) * 20, top = 712 + r() * 50, col = cols[Math.floor(r() * cols.length)];
-      if (x > 530 && x < 670) continue;
-      const f = el('g', { class: 'flower', style: `--dur:${f1(3 + r() * 2.5)}s;--del:${f1(-r() * 4)}s` }, g);
-      const bend = (r() - .5) * 18;
-      el('path', { d: `M${f1(x)} 806Q${f1(x + bend)} ${f1((806 + top) / 2)} ${f1(x + bend * .6)} ${f1(top)}`, stroke: '#7d8f52', 'stroke-width': 2, fill: 'none' }, f);
-      el('ellipse', { cx: f1(x + 7), cy: f1(top + 40), rx: 9, ry: 3.4, fill: '#8a9c57', transform: `rotate(-30 ${f1(x + 7)} ${f1(top + 40)})` }, f);
-      const fx = x + bend * .6, fy = top, pr = 6 + r() * 4;
-      for (let k = 0; k < 5; k++) { const a = k / 5 * 360 + r() * 10;
-        el('ellipse', { cx: f1(fx), cy: f1(fy - pr * .8), rx: f1(pr * .55), ry: f1(pr * .9), fill: col, transform: `rotate(${f1(a)} ${f1(fx)} ${f1(fy)})` }, f); }
-      el('circle', { cx: f1(fx), cy: f1(fy), r: f1(pr * .35), fill: '#b9853f' }, f);
-    }
-    [[468, 820, 170, -58, '#5e6b47'], [492, 822, 130, -30, '#7d8b5a'], [440, 826, 120, -78, '#6f7c55'],
-     [732, 820, 170, 58, '#5e6b47'], [708, 822, 130, 30, '#7d8b5a'], [760, 826, 120, 78, '#6f7c55']].forEach(([x, y, len, ang, col]) => {
-      const o = el('g', { transform: `translate(${x} ${y}) rotate(${ang})` }, g);
-      const lf = el('g', { class: 'flower', style: `--dur:${f1(4 + r() * 2)}s;--del:${f1(-r() * 4)}s` }, o), w = len * .3;
-      el('path', { d: `M0 0Q${f1(w)} ${f1(-len * .45)} 0 ${-len}Q${f1(-w)} ${f1(-len * .45)} 0 0Z`, fill: col }, lf);
-      el('path', { d: `M0 0Q${f1(w * .1)} ${f1(-len * .5)} 0 ${-len}`, stroke: '#4a5537', 'stroke-width': 1.4, fill: 'none' }, lf);
-      for (let k = 1; k < 6; k++) { const yy = -len * k / 6.5; el('path', { d: `M0 ${f1(yy)}l${f1(w * .7)} ${f1(-len * .08)}M0 ${f1(yy)}l${f1(-w * .7)} ${f1(-len * .08)}`, stroke: '#4a5537', 'stroke-width': .6, opacity: .6 }, lf); }
-    });
-  })();
 
 
   /* ---------- reveals + verse ---------- */
