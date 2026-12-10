@@ -153,14 +153,6 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
 .rv.in{opacity:1;transform:none}
 
-#music{position:fixed;z-index:40;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid rgba(180,138,53,.55);background:rgba(255,253,248,.9);color:var(--gold-d);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(90,60,20,.4);opacity:0;pointer-events:none;transition:opacity .6s}
-body.opened #music{opacity:1;pointer-events:auto}
-#music svg{width:22px;height:22px}
-#music .bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:eq 1s ease-in-out infinite}
-#music .bars rect:nth-child(2){animation-delay:-.3s}#music .bars rect:nth-child(3){animation-delay:-.6s}
-@keyframes eq{50%{transform:scaleY(.35)}}
-#music[aria-pressed=false] .bars{display:none}
-#music[aria-pressed=true] .note{display:none}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30}
 
 @media (prefers-reduced-motion:reduce){
@@ -336,12 +328,6 @@ body.opened #music{opacity:1;pointer-events:auto}
 </main>
 
 <canvas id="fx" aria-hidden="true"></canvas>
-<button id="music" type="button" aria-label="Play music" aria-pressed="false">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <g class="note" fill="currentColor"><path d="M9 17.5a2.5 2.5 0 1 1-2-2.45V5l11-2v11.5a2.5 2.5 0 1 1-2-2.45V6.4L9 7.7z"/></g>
-    <g class="bars" fill="currentColor"><rect x="4" y="6" width="3" height="13" rx="1"/><rect x="10.5" y="4" width="3" height="15" rx="1"/><rect x="17" y="8" width="3" height="11" rx="1"/></g>
-  </svg>
-</button>
 
 <script>
 /* ======================= CONTENT: edit here ======================= */
@@ -561,66 +547,20 @@ const CONFIG = {
   function setRunning(on) { if (reduce || on === running) return; running = on; on ? raf = requestAnimationFrame(frame) : (cancelAnimationFrame(raf), cx2.clearRect(0, 0, W, H)); }
   document.addEventListener('visibilitychange', () => setRunning(!document.hidden && document.body.classList.contains('opened')));
 
-  /* ---------- music: original music-box waltz, synthesised ---------- */
-  const BEAT = .42;
-  // melody [midi, beats] — 16 bars of 3/4 in F major
-  const MEL = [[69,2],[72,1],[77,2],[76,1],[74,1],[72,1],[69,1],[72,3],[70,2],[74,1],[79,2],[77,1],[76,1],[74,1],[70,1],[72,3],
-               [69,2],[72,1],[77,2],[81,1],[79,1],[77,1],[76,1],[74,3],[70,1],[74,1],[77,1],[76,2],[79,1],[77,2],[76,1],[77,3]];
-  const CH = { F: [41, 57, 60, 65], Dm: [38, 57, 62, 65], C: [36, 55, 60, 64], Bb: [34, 58, 62, 65], Gm: [43, 58, 62, 67], C7: [36, 58, 60, 64] };
-  const BARS = ['F', 'F', 'Dm', 'C', 'Bb', 'Gm', 'C', 'C', 'F', 'F', 'C', 'Gm', 'Bb', 'C', 'C7', 'F'];
-  const NOTES = []; let tb = 0;
-  for (const [m, d] of MEL) { NOTES.push([tb, m, .22]); tb += d; }
-  BARS.forEach((c, b) => { const [root, ...tri] = CH[c]; NOTES.push([b * 3, root + 12, .16]); for (const beat of [1, 2]) tri.forEach(n => NOTES.push([b * 3 + beat, n, .05])); });
-  NOTES.sort((a, b) => a[0] - b[0]);
-  const LOOP = 48;
-  let ac, master, loopStart, idx = 0, sched;
-  const hz = m => 440 * 2 ** ((m - 69) / 12);
-  function pluck(t, m, v) {
-    const g = ac.createGain(), o = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain();
-    o.frequency.value = hz(m); o2.frequency.value = hz(m) * 4.01; g2.gain.setValueAtTime(.25, t); g2.gain.exponentialRampToValueAtTime(.001, t + .4);
-    o2.connect(g2).connect(g); o.connect(g); g.connect(master);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.exponentialRampToValueAtTime(.0005, t + 1.8);
-    o.start(t); o2.start(t); o.stop(t + 1.9); o2.stop(t + 1.9);
-  }
-  function schedule() {
-    while (true) {
-      const [b, m, v] = NOTES[idx], t = loopStart + b * BEAT;
-      if (t > ac.currentTime + .3) break;
-      pluck(t, m, v);
-      if (++idx === NOTES.length) { idx = 0; loopStart += LOOP * BEAT + BEAT * 3; }
-    }
-  }
-  function startMusic() {
-    if (!ac) {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = .5;
-      const dl = ac.createDelay(), fb = ac.createGain(), lp = ac.createBiquadFilter();
-      dl.delayTime.value = .27; fb.gain.value = .32; lp.frequency.value = 2200;
-      master.connect(ac.destination); master.connect(dl); dl.connect(lp).connect(fb).connect(dl); lp.connect(ac.destination);
-      loopStart = ac.currentTime + .1;
-    }
-    ac.resume(); sched = setInterval(schedule, 80); setMusicUI(true);
-  }
-  function stopMusic() { clearInterval(sched); ac && ac.suspend(); setMusicUI(false); }
-  function setMusicUI(on) { const b = $('#music'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); }
-  $('#music').addEventListener('click', () => $('#music').getAttribute('aria-pressed') === 'true' ? stopMusic() : startMusic());
-  document.addEventListener('visibilitychange', () => { if (document.hidden && ac && ac.state === 'running') { clearInterval(sched); ac.suspend(); } else if (!document.hidden && $('#music').getAttribute('aria-pressed') === 'true') { ac.resume(); sched = setInterval(schedule, 80); } });
-
   /* ---------- open: clouds part ---------- */
   const screen = $('#seal-screen');
-  function open(withMusic) {
+  function open() {
     if (document.body.classList.contains('opened')) return;
     document.body.classList.remove('locked'); document.body.classList.add('opened');
     screen.classList.add('open'); setTimeout(() => screen.remove(), 2200);
-    if (withMusic) startMusic();
     setRunning(true);
     scrollTo(0, 0);
   }
-  $('#seal').addEventListener('click', () => open(true));
-  screen.addEventListener('wheel', () => open(false), { passive: true });
+  $('#seal').addEventListener('click', () => open());
+  screen.addEventListener('wheel', () => open(), { passive: true });
   let ty; screen.addEventListener('touchstart', e => ty = e.touches[0].clientY, { passive: true });
-  screen.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientY - ty) > 30) open(false); }, { passive: true });
-  if (new URLSearchParams(location.search).has('open')) { open(false); screen.remove(); }
+  screen.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientY - ty) > 30) open(); }, { passive: true });
+  if (new URLSearchParams(location.search).has('open')) { open(); screen.remove(); }
 })();
 </script>
 </body>
