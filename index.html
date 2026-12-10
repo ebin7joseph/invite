@@ -49,12 +49,15 @@ svg{display:block}
 .names-big .amp{font-size:1.05em;padding:0 .15em;letter-spacing:0}
 @media(max-width:600px){.names-big>span{display:block}.names-big .amp{font-size:.8em;line-height:1}}
 .date-line{font-family:var(--caps);font-size:clamp(15px,4vw,18px);letter-spacing:.03em;color:var(--ink-2)}
-.seal-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,3vw,36px);margin:34px 0 14px}
-#seal{background:none;border:0;padding:0;cursor:pointer;width:clamp(124px,32vw,156px);filter:drop-shadow(0 10px 12px rgba(90,10,15,.35));transition:transform .3s}
-#seal:hover,#seal:focus-visible{transform:scale(1.05) rotate(-3deg)}
-#seal:focus-visible{outline:2px dashed var(--gold-d);outline-offset:8px;border-radius:50%}
-.tap{font-style:italic;color:var(--ink-2);font-size:18px}
-.cross-ico{width:26px;margin:0 auto 14px;color:var(--gold)}
+.tap{display:block;margin:clamp(40px,8vh,72px) auto 0;background:none;border:0;padding:0;font:italic 18px var(--serif);color:var(--ink-2);cursor:pointer}
+.tap span{animation:hint 2.4s ease-in-out infinite}
+/* names shimmer: a gold glint sweeps across the names every few seconds */
+#seal-screen .names-big>span{background:linear-gradient(100deg,var(--ink) 42%,#e8c983 50%,var(--ink) 58%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s ease-in-out infinite}
+#seal-screen .names-big>.amp{background-image:linear-gradient(100deg,var(--gold-d) 35%,#f3dc9c 50%,var(--gold-d) 65%)}
+/* stagger so the glint travels left to right across the whole line */
+#seal-screen .names-big>.amp{animation-delay:.45s}#seal-screen .names-big>span:last-child{animation-delay:.8s}
+@keyframes hint{50%{opacity:.45}}
+#seal-screen{cursor:pointer}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,rgba(243,223,213,.6),rgba(248,239,230,0))}
@@ -181,21 +184,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
       </g>
       <g fill="currentColor"><circle cx="90" cy="11" r="1.3"/><circle cx="130" cy="11" r="1.3"/><path d="M110 4.5l4.5 6.5-4.5 6.5-4.5-6.5z"/></g>
     </symbol>
-    <radialGradient id="wax" cx="36%" cy="30%" r="80%">
-      <stop offset="0" stop-color="#d8414a"/><stop offset=".45" stop-color="#a8161f"/><stop offset="1" stop-color="#5c0810"/>
-    </radialGradient>
-    <radialGradient id="waxIn" cx="60%" cy="65%" r="75%">
-      <stop offset="0" stop-color="#b21c26"/><stop offset="1" stop-color="#7d0c15"/>
-    </radialGradient>
-    <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="-.9" dy="-.9" stdDeviation=".35" flood-color="#ff9a92" flood-opacity=".75"/>
-      <feDropShadow dx="1" dy="1.2" stdDeviation=".5" flood-color="#3a0207" flood-opacity=".85"/>
-    </filter>
-    <filter id="press" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="1.2" dy="1.6" stdDeviation=".8" flood-color="#ff8f88" flood-opacity=".5"/>
-      <feDropShadow dx="-1.4" dy="-1.8" stdDeviation="1" flood-color="#2e0105" flood-opacity=".8"/>
-    </filter>
-  </defs>
+   </defs>
 </svg>
 
 <!-- ============ SEAL SCREEN ============ -->
@@ -203,31 +192,12 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
   <svg class="side l" viewBox="0 0 700 1000" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g id="cloudsL"></g></svg>
   <svg class="side r" viewBox="0 0 700 1000" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g id="cloudsR"></g></svg>
   <div class="content">
-    <svg class="cross-ico" viewBox="0 0 40 60" aria-hidden="true"><use href="#cross"/></svg>
     <div class="overline caps">The engagement &amp; wedding of</div>
     <h1 class="names-big"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></h1>
     <div class="date-line" data-k="dateShort"></div>
-    <div class="seal-row">
-      <button id="seal" type="button" aria-label="Open the invitation">
-        <svg viewBox="0 0 160 160" overflow="visible">
-          <defs>
-            <g id="sealArt"><path id="sealBlob" fill="url(#wax)"/>
-              <ellipse cx="58" cy="48" rx="20" ry="9" fill="#fff" opacity=".18" transform="rotate(-35 58 48)"/>
-              <circle cx="80" cy="80" r="50" fill="url(#waxIn)" filter="url(#press)"/>
-              <g filter="url(#emboss)" fill="#a51a25" stroke="#a51a25">
-                <circle cx="80" cy="80" r="44" fill="none" stroke-width="1.6"/>
-                <path stroke="none" d="M78.6 44h2.8v6h5v2.6h-5v8h-2.8v-8h-5V50h5z"/>
-                <text x="80" y="93" text-anchor="middle" stroke="none" font-family="Cormorant Garamond, serif" font-size="26" font-weight="600">E<tspan font-family="Great Vibes, cursive" font-size="22" font-weight="400" dx="1" dy="-1">&amp;</tspan><tspan dx="1" dy="1">C</tspan></text>
-                <g fill="none" stroke-width="1.2" stroke-linecap="round"><path d="M76 112q-16-2-22-16M84 112q16-2 22-16"/></g>
-                <g stroke="none"><ellipse cx="57" cy="99" rx="5" ry="2" transform="rotate(-60 57 99)"/><ellipse cx="62" cy="106" rx="5" ry="2" transform="rotate(-35 62 106)"/><ellipse cx="69" cy="110" rx="5" ry="2" transform="rotate(-15 69 110)"/>
-                  <ellipse cx="103" cy="99" rx="5" ry="2" transform="rotate(60 103 99)"/><ellipse cx="98" cy="106" rx="5" ry="2" transform="rotate(35 98 106)"/><ellipse cx="91" cy="110" rx="5" ry="2" transform="rotate(15 91 110)"/></g>
-              </g></g>
-          </defs>
-          <use href="#sealArt"/>
-        </svg>
-      </button>
-    </div>
-    <div class="tap">Tap the seal to open</div>
+    <button class="tap" type="button" aria-label="Open the invitation">
+      <span>Tap</span>
+    </button>
   </div>
 </div>
 
@@ -406,11 +376,6 @@ const CONFIG = {
   cloud(L, -120, 40, 460, 230, 3); cloud(L, -160, 560, 720, 300, 11); cloud(L, 120, 720, 640, 300, 7); cloud(L, -80, 820, 520, 220, 19);
   cloud(R, 360, 150, 460, 230, 5); cloud(R, 20, 600, 720, 280, 13); cloud(R, -120, 760, 600, 260, 23); cloud(R, 240, 840, 520, 200, 29);
 
-  /* ---------- seal edge ---------- */
-  (() => { const r = rng(42); let d = ''; const N = 160;
-    for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, rad = 69 + (r() - .5) * .5 + Math.sin(a * 5 + 2) * 2.2 + Math.sin(a * 9 + 1) * 1 + Math.max(0, Math.sin(a * 3 + .6)) ** 10 * 6;
-      d += (i ? 'L' : 'M') + f1(80 + Math.cos(a) * rad) + ' ' + f1(80 + Math.sin(a) * rad); }
-    $('#sealBlob').setAttribute('d', d + 'Z'); })();
 
 
   /* ---------- reveals + verse ---------- */
@@ -470,7 +435,7 @@ const CONFIG = {
   function setRunning(on) { if (reduce || on === running) return; running = on; on ? raf = requestAnimationFrame(frame) : (cancelAnimationFrame(raf), cx2.clearRect(0, 0, W, H)); }
   document.addEventListener('visibilitychange', () => setRunning(!document.hidden && document.body.classList.contains('opened')));
 
-  /* ---------- open: clouds part ---------- */
+  /* ---------- open: tap anywhere, clouds part ---------- */
   const screen = $('#seal-screen');
   function open() {
     if (document.body.classList.contains('opened')) return;
@@ -479,7 +444,7 @@ const CONFIG = {
     setRunning(true);
     scrollTo(0, 0);
   }
-  $('#seal').addEventListener('click', open);
+  screen.addEventListener('click', open);
   screen.addEventListener('wheel', () => open(), { passive: true });
   let ty; screen.addEventListener('touchstart', e => ty = e.touches[0].clientY, { passive: true });
   screen.addEventListener('touchmove', e => { if (Math.abs(e.touches[0].clientY - ty) > 30) open(); }, { passive: true });
