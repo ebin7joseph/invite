@@ -140,8 +140,6 @@ h2{font:400 clamp(40px,10vw,64px)/1.1 var(--script);color:var(--ink);margin:.15e
 .closing::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(250,242,232,.6),rgba(250,242,232,.75)),url(outro.jpg) 50% 35%/cover;filter:sepia(.85) contrast(.85);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 .wishes{margin-top:34px;font-style:italic;color:var(--ink-2)}
 .wishes b{display:block;font:500 19px var(--caps);letter-spacing:.03em;font-style:normal;color:var(--ink);margin-top:6px}
-.phones{margin-top:18px;font:500 18px var(--caps);letter-spacing:.03em}
-.phones a{text-decoration:none;border-bottom:1px solid rgba(176,127,46,.5)}
 footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter-spacing:.03em;color:var(--gold-d);background:rgba(241,225,211,.7)}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
@@ -295,7 +293,6 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
   <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
   <div class="names-big rv"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></div>
   <div class="wishes rv">With warm wishes from<b data-k="wishes"></b></div>
-  <div class="phones rv" id="phones"></div>
 </section>
 <footer>E &amp; C · 31 · 12 · 2026</footer>
 </main>
@@ -328,7 +325,6 @@ const CONFIG = {
                map: 'https://maps.app.goo.gl/dxHPDo85SHzRvGGB6' } },
   ],
   wishes: 'Jomy, Ahana & John Christo',
-  phones: ['9349565084', '8943738505'],
 };
 /* ================================================================== */
 
@@ -388,7 +384,6 @@ const CONFIG = {
       ${a.time ? `<div class="of" style="margin-top:8px">${a.time}</div>` : ''}
       ${a.map ? `<div class="btns"><a class="btn" href="${a.map}" target="_blank" rel="noopener">${pin}Venue</a></div>` : ''}</div></div>`;
   }).join('');
-  $('#phones').innerHTML = CONFIG.phones.map(n => `<a href="tel:+91${n}">+91 ${n.replace(/(\d{5})(\d{5})/, '$1 $2')}</a>`).join(' &nbsp;·&nbsp; ');
 
   /* ---------- painted clouds ---------- */
   function cloud(parent, x, y, w, h, seed, tone) {
