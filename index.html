@@ -109,7 +109,7 @@ h2{font:400 clamp(40px,10vw,64px)/1.1 var(--script);color:var(--ink);margin:.15e
 .card .orn.bl{bottom:4px;left:4px;transform:scaleY(-1)}.card .orn.br{bottom:4px;right:4px;transform:scale(-1)}
 .grid2{display:grid;gap:28px;max-width:900px;margin:0 auto}
 .grid2 .card{max-width:none;width:100%;margin:0}
-@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}.grid2>.card:only-child{grid-column:1/-1;max-width:440px;justify-self:center}}
 .role{font:500 16px var(--caps);letter-spacing:.03em;color:var(--gold-d)}
 .pname{font:400 clamp(48px,12vw,64px)/1.1 var(--script);margin:.15em 0 0}
 .of{font-style:italic;color:var(--ink-2);margin:14px 0 2px}
@@ -180,7 +180,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
   <svg class="side l" viewBox="0 0 700 1000" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g id="cloudsL"></g></svg>
   <svg class="side r" viewBox="0 0 700 1000" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g id="cloudsR"></g></svg>
   <div class="content">
-    <div class="overline caps">The engagement &amp; wedding of</div>
+    <div class="overline caps" id="overline">The engagement &amp; wedding of</div>
     <h1 class="names-big"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></h1>
     <div class="date-line" data-k="dateShort"></div>
     <button class="tap" type="button" aria-label="Open the invitation">
@@ -208,10 +208,10 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
   <p class="verse" id="verse" data-k="verse"></p>
   <div class="ref" data-k="verseRef"></div>
   <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
-  <p class="lead rv"><span data-k="groom.parents"></span> cordially invite your esteemed presence with family on the auspicious occasion of the wedding of their son</p>
+  <p class="lead rv"><span data-k="groom.parents"></span> cordially invite your esteemed presence with family on the auspicious occasion of the <span id="occ">wedding</span> of their son</p>
   <h2 class="rv"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></h2>
-  <p class="lead deo rv">which will, <em>Deo Volente</em>, be solemnized on <span id="wedDate"></span>.</p>
-  <p class="lead rv" style="margin-top:22px">The Engagement will, by the grace of God, be blessed on <span id="betDate"></span>.</p>
+  <p class="lead deo rv" id="deo">which will, <em>Deo Volente</em>, be solemnized on <span id="wedDate"></span>.</p>
+  <p class="lead rv" style="margin-top:22px" id="bet">The Engagement will, by the grace of God, be blessed on <span id="betDate"></span>.</p>
 </section>
 
 <!-- ============ FAMILIES ============ -->
@@ -234,7 +234,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
 <!-- ============ COUNTDOWN ============ -->
 <section class="block" id="countdown">
   <div class="kicker rv">Counting the days</div>
-  <h2 class="rv">Until our big days</h2>
+  <h2 class="rv" id="cdH">Until our big days</h2>
   <div id="cds"></div>
 </section>
 
@@ -245,7 +245,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 15px var(--caps);letter
   <div class="names-big rv"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></div>
   <div class="wishes rv">With warm wishes from<b data-k="wishes"></b></div>
 </section>
-<footer>E &amp; C · 31 · 12 · 2026</footer>
+<footer id="foot">E &amp; C · 31 · 12 · 2026</footer>
 </main>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -289,7 +289,12 @@ const CONFIG = {
 
   /* ---------- fill content ---------- */
   const IST = { timeZone: 'Asia/Kolkata' };
-  const EVS = CONFIG.events.map(e => ({ ...e, s: new Date(e.start), en: new Date(e.end) }));
+  /* /invite/engagement/ and /invite/wedding/ forward here with ?only=…; show one event and restore their address */
+  const q = new URLSearchParams(location.search), slug = q.get('only');
+  const ONLY = { engagement: 'Engagement', wedding: 'Holy Matrimony' }[slug];
+  if (ONLY) { q.delete('only'); history.replaceState(null, '', `${slug}/${q.size ? '?' + q : ''}${location.hash}`); }
+  const ALL = CONFIG.events.map(e => ({ ...e, s: new Date(e.start), en: new Date(e.end) }));
+  const EVS = ALL.filter(e => !ONLY || e.title === ONLY);
   const fmt = (d, o) => d.toLocaleString('en-GB', { ...IST, ...o });
   const longDate = d => fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/^(\w+) /, '$1, ');
   const derived = {
@@ -301,9 +306,18 @@ const CONFIG = {
   document.querySelectorAll('.hero .names-big > span:not(.amp)').forEach(n => {
     n.innerHTML = [...n.textContent].map(ch => `<span class="ltr" style="transition-delay:${(.5 + li++ * .07).toFixed(2)}s">${ch}</span>`).join('');
   });
-  const byTitle = t => EVS.find(e => e.title === t);
+  const byTitle = t => ALL.find(e => e.title === t);
   $('#wedDate').textContent = longDate(byTitle('Holy Matrimony').s);
   $('#betDate').textContent = longDate(byTitle('Engagement').s);
+  if (ONLY) {
+    const eng = ONLY === 'Engagement';
+    document.title = `${CONFIG.groom.short} & ${CONFIG.bride.short} · ${ONLY}`;
+    $('#overline').textContent = eng ? 'The engagement of' : 'The wedding of';
+    $('#cdH').textContent = 'Until our big day';
+    $('#foot').textContent = 'E & C · ' + derived.dateShort;
+    if (eng) { $('#occ').textContent = 'engagement'; $('#deo').remove(); $('#bet').firstChild.textContent = 'which will, by the grace of God, be blessed on '; $('#bet').style.marginTop = ''; }
+    else $('#bet').remove();
+  }
   $('#heroEvs').innerHTML = EVS.map(e => `<div><div class="event">${e.title}</div><div class="datebox"><small>${fmt(e.s, { weekday: 'long' })}</small>
     <span class="d">${fmt(e.s, { day: 'numeric' })}</span><small>${fmt(e.s, { month: 'short', year: 'numeric' })}</small></div></div>`).join('<div class="amp">&amp;</div>');
 
