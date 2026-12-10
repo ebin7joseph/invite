@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ebin &amp; Christeena · Holy Matrimony</title>
-<meta name="description" content="Holy Matrimony · Thursday, 31 December 2026 · Sacred Heart Church, Nadathara. Tap to open your invitation.">
-<meta property="og:title" content="Ebin &amp; Christeena · Holy Matrimony">
-<meta property="og:description" content="Thursday, 31 December 2026 · Sacred Heart Church, Nadathara. Tap to open your invitation.">
+<title>Ebin &amp; Christeena · Engagement &amp; Holy Matrimony</title>
+<meta name="description" content="Engagement · 28 December 2026 &amp; Holy Matrimony · 31 December 2026. Tap to open your invitation.">
+<meta property="og:title" content="Ebin &amp; Christeena · Engagement &amp; Holy Matrimony">
+<meta property="og:description" content="Engagement · 28 December 2026 &amp; Holy Matrimony · 31 December 2026. Tap to open your invitation.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ebin7joseph.github.io/invite/og.jpg">
 <meta property="og:url" content="https://ebin7joseph.github.io/invite/">
@@ -69,9 +69,13 @@ svg{display:block}
 .hero .names-big{font-size:clamp(34px,8.6vw,72px)}
 .hero .invite{font-size:clamp(16px,4vw,20px);color:var(--ink-2);margin-top:4px}
 .hero .event{font-family:var(--script);font-size:clamp(36px,9vw,56px);color:var(--gold-d);line-height:1.1;margin:.1em 0}
-.datebox{display:inline-flex;align-items:center;gap:14px;font-family:var(--caps);color:var(--ink);margin-top:6px}
-.datebox .d{font-size:clamp(34px,8vw,46px);line-height:1;border-left:1px solid var(--gold);border-right:1px solid var(--gold);padding:0 14px}
-.datebox small{font-size:clamp(11px,2.8vw,13px);letter-spacing:.25em}
+.hero-evs{display:flex;justify-content:center;align-items:center;gap:clamp(4px,3vw,34px);margin-top:4px}
+.hero-evs .event{font-size:clamp(28px,7.2vw,50px)}
+.hero-evs .amp{font-size:clamp(28px,6vw,40px)}
+.datebox{display:flex;flex-direction:column;align-items:center;font-family:var(--caps);color:var(--ink)}
+.datebox .d{font-size:clamp(30px,7vw,42px);line-height:1.1}
+.datebox small{font-size:clamp(9px,2.4vw,12px);letter-spacing:.22em}
+.cd-label{font:500 12px var(--caps);letter-spacing:.24em;color:var(--gold-d);margin-top:34px}
 .sunset-sky{opacity:var(--p)}
 .sun{transform:translateY(calc(var(--p) * 150px))}
 .wave{animation:shim 4.5s ease-in-out infinite;animation-delay:var(--d)}
@@ -204,7 +208,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
   <svg class="side r" viewBox="0 0 700 1000" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g id="cloudsR"></g></svg>
   <div class="content">
     <svg class="cross-ico" viewBox="0 0 40 60" aria-hidden="true"><use href="#cross"/></svg>
-    <div class="overline caps">The wedding of</div>
+    <div class="overline caps">The engagement &amp; wedding of</div>
     <h1 class="names-big"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></h1>
     <div class="date-line" data-k="dateShort"></div>
     <div class="seal-row">
@@ -264,8 +268,7 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
     <div class="together">Together with their families</div>
     <div class="names-big"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></div>
     <div class="invite">invite you to celebrate their</div>
-    <div class="event">Holy Matrimony</div>
-    <div class="datebox"><small data-k="weekday"></small><span class="d" data-k="day"></span><small data-k="monthYear"></small></div>
+    <div class="hero-evs" id="heroEvs"></div>
   </div>
   <a class="cue" href="#invite"><span>&#8964;</span> Scroll</a>
 </header>
@@ -279,7 +282,8 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
   <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
   <p class="lead rv"><span data-k="groom.parents"></span> cordially invite your esteemed presence with family on the auspicious occasion of the wedding of their son</p>
   <h2 class="rv"><span data-k="groom.short"></span> <span class="amp">&amp;</span> <span data-k="bride.short"></span></h2>
-  <p class="lead deo rv">which will, <em>Deo Volente</em>, be solemnized on <span data-k="dateLong"></span>.</p>
+  <p class="lead deo rv">which will, <em>Deo Volente</em>, be solemnized on <span id="wedDate"></span>.</p>
+  <p class="lead rv" style="margin-top:22px">The Engagement will, by the grace of God, be blessed on <span id="betDate"></span>.</p>
 </section>
 
 <!-- ============ FAMILIES ============ -->
@@ -303,17 +307,14 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
 <section class="block alt" id="event">
   <div class="kicker rv">The celebration</div>
   <h2 class="rv">Join us</h2>
-  <div class="card rv" id="evCard"></div>
+  <div class="grid2" id="evCards"></div>
 </section>
 
 <!-- ============ COUNTDOWN ============ -->
 <section class="block" id="countdown">
   <div class="kicker rv">Counting the days</div>
-  <h2 class="rv">Until our big day</h2>
-  <div class="cd rv" id="cd" aria-live="off">
-    <div><b>00</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Minutes</span></div><div><b>00</b><span>Seconds</span></div>
-  </div>
-  <div class="cd-msg" id="cdMsg" hidden></div>
+  <h2 class="rv">Until our big days</h2>
+  <div id="cds"></div>
 </section>
 
 <!-- ============ CLOSING ============ -->
@@ -333,19 +334,27 @@ footer{padding:26px 20px 90px;text-align:center;font:500 11px var(--caps);letter
 /* ======================= CONTENT: edit here ======================= */
 const CONFIG = {
   groom: { short: 'Ebin', full: 'Ebin Joseph', role: 'The Groom', rel: 'Son of',
-           parents: 'Mercy Joseph (Mini) & Joseph C. T.',
+           parents: 'Mercy Joseph & Joseph C. T.',
            house: ['Chittilappilly House', 'Polukkara, Nadathara', 'Eravimangalam, Thrissur'] },
   bride: { short: 'Christeena', full: 'Christeena Shaju', role: 'The Bride', rel: 'Daughter of',
            parents: 'Mrs. Jiji Shaju & Mr. Shaju K. A.',
            house: ['Kavungal House', 'Chattikulam P. O.', 'Chalakudy'] },
   verse: 'The Lord God said, “It is not good for the man to be alone. I will make a partner suitable for him.”',
   verseRef: 'Genesis 2 : 18',
-  event: { title: 'Holy Matrimony', start: '2026-12-31T10:30:00+05:30', end: '2026-12-31T12:00:00+05:30',
-           venue: 'Sacred Heart Church', place: 'Nadathara, Thrissur',
-           map: 'https://maps.app.goo.gl/M31bjHHCjS7nXRTdA' },
-  reception: { title: 'Celebrations & Lunch', time: 'Between 12:30 PM and 3:00 PM',
+  events: [
+    { title: 'Engagement', calTitle: 'Engagement of Ebin & Christeena',
+      start: '2026-12-28T16:30:00+05:30', end: '2026-12-28T19:30:00+05:30',
+      venue: "St. Mary's Church", place: 'Thazhoor',
+      map: "https://www.google.com/maps/search/?api=1&query=St.+Mary's+Church+Thazhoor",
+      after: { title: 'Celebration & Dinner', venue: 'Church Parish Hall', place: "St. Mary's Church, Thazhoor" } },
+    { title: 'Holy Matrimony', calTitle: 'Wedding of Ebin & Christeena',
+      start: '2026-12-31T10:30:00+05:30', end: '2026-12-31T15:00:00+05:30',
+      venue: 'Sacred Heart Church', place: 'Nadathara, Thrissur',
+      map: 'https://maps.app.goo.gl/M31bjHHCjS7nXRTdA',
+      after: { title: 'Celebrations & Lunch', time: 'Between 12:30 PM and 3:00 PM',
                venue: 'Madhava Mandiram', place: 'Polukkara',
-               map: 'https://maps.app.goo.gl/dxHPDo85SHzRvGGB6' },
+               map: 'https://maps.app.goo.gl/dxHPDo85SHzRvGGB6' } },
+  ],
   wishes: 'Jomy, Ahana & Jayan',
   phones: ['9349565084', '8943738505'],
 };
@@ -360,17 +369,20 @@ const CONFIG = {
   function rng(seed) { let s = seed * 9973 % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; }
 
   /* ---------- fill content ---------- */
-  const ev = CONFIG.event, start = new Date(ev.start), end = new Date(ev.end);
   const IST = { timeZone: 'Asia/Kolkata' };
-  const fmt = o => start.toLocaleString('en-GB', { ...IST, ...o });
+  const EVS = CONFIG.events.map(e => ({ ...e, s: new Date(e.start), en: new Date(e.end) }));
+  const fmt = (d, o) => d.toLocaleString('en-GB', { ...IST, ...o });
+  const longDate = d => fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/^(\w+) /, '$1, ');
   const derived = {
-    dateShort: fmt({ day: '2-digit' }) + ' · ' + fmt({ month: '2-digit' }) + ' · ' + fmt({ year: 'numeric' }),
-    dateLong: fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/^(\w+) /, '$1, '),
-    weekday: fmt({ weekday: 'long' }), day: fmt({ day: 'numeric' }), monthYear: fmt({ month: 'short', year: 'numeric' }),
-    time: start.toLocaleTimeString('en-US', { ...IST, hour: 'numeric', minute: '2-digit' }),
+    dateShort: EVS.map(e => fmt(e.s, { day: '2-digit' })).join(' & ') + ' · ' + fmt(EVS[0].s, { month: '2-digit' }) + ' · ' + fmt(EVS[0].s, { year: 'numeric' }),
   };
   const get = k => k.split('.').reduce((o, p) => o && o[p], CONFIG) ?? derived[k];
   document.querySelectorAll('[data-k]').forEach(n => n.textContent = get(n.dataset.k));
+  const byTitle = t => EVS.find(e => e.title === t);
+  $('#wedDate').textContent = longDate(byTitle('Holy Matrimony').s);
+  $('#betDate').textContent = longDate(byTitle('Engagement').s);
+  $('#heroEvs').innerHTML = EVS.map(e => `<div><div class="event">${e.title}</div><div class="datebox"><small>${fmt(e.s, { weekday: 'long' })}</small>
+    <span class="d">${fmt(e.s, { day: 'numeric' })}</span><small>${fmt(e.s, { month: 'short', year: 'numeric' })}</small></div></div>`).join('<div class="amp">&amp;</div>');
 
   document.querySelectorAll('[data-person]').forEach(c => {
     const p = CONFIG[c.dataset.person];
@@ -380,25 +392,26 @@ const CONFIG = {
   function ornaments() { return ['tl', 'tr', 'bl', 'br'].map(c => `<svg class="orn ${c}" aria-hidden="true"><use href="#orn"/></svg>`).join(''); }
 
   const gcal = t => t.toISOString().replace(/[-:]|\.\d{3}/g, '');
-  const calUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent(`Wedding of ${CONFIG.groom.short} & ${CONFIG.bride.short}`)
-    + '&dates=' + gcal(start) + '/' + gcal(end)
-    + '&location=' + encodeURIComponent(`${ev.venue}, ${ev.place}`)
-    + '&details=' + encodeURIComponent(`${ev.title} at ${ev.venue}, ${ev.place}.\n${CONFIG.reception.title} at ${CONFIG.reception.venue}, ${CONFIG.reception.place}, ${CONFIG.reception.time.toLowerCase()}.`);
   const pin = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
   const cal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-  const rc = CONFIG.reception;
-  $('#evCard').innerHTML = ornaments() + `
-    <h3 class="ev-title">${ev.title}</h3>
-    <div class="ev-time">${derived.time}</div>
-    <div class="ev-date">${derived.weekday} · ${fmt({ day: 'numeric', month: 'long', year: 'numeric' })}</div>
-    <div class="ev-venue">${ev.venue}</div><div class="ev-place">${ev.place}</div>
-    <div class="btns"><a class="btn" href="${ev.map}" target="_blank" rel="noopener">${pin}Directions</a>
+  $('#evCards').innerHTML = EVS.map(e => {
+    const a = e.after;
+    const calUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(e.calTitle) + '&dates=' + gcal(e.s) + '/' + gcal(e.en)
+      + '&location=' + encodeURIComponent(`${e.venue}, ${e.place}`)
+      + '&details=' + encodeURIComponent(`${e.title} at ${e.venue}, ${e.place}.\n${a.title} at ${a.venue}, ${a.place}${a.time ? ', ' + a.time.toLowerCase() : ''}.`);
+    return `<div class="card rv">${ornaments()}
+    <h3 class="ev-title">${e.title}</h3>
+    <div class="ev-time">${e.s.toLocaleTimeString('en-US', { ...IST, hour: 'numeric', minute: '2-digit' })}</div>
+    <div class="ev-date">${fmt(e.s, { weekday: 'long' })} · ${fmt(e.s, { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+    <div class="ev-venue">${e.venue}</div><div class="ev-place">${e.place}</div>
+    <div class="btns"><a class="btn" href="${e.map}" target="_blank" rel="noopener">${pin}Directions</a>
       <a class="btn" href="${calUrl}" target="_blank" rel="noopener">${cal}Save the date</a></div>
-    <div class="recep"><div class="kicker">${rc.title} to follow</div>
-      <div class="ev-venue">${rc.venue}</div><div class="ev-place">${rc.place}</div>
-      <div class="of" style="margin-top:8px">${rc.time}</div>
-      <div class="btns"><a class="btn" href="${rc.map}" target="_blank" rel="noopener">${pin}Venue</a></div></div>`;
+    <div class="recep"><div class="kicker">${a.title} to follow</div>
+      <div class="ev-venue">${a.venue}</div><div class="ev-place">${a.place}</div>
+      ${a.time ? `<div class="of" style="margin-top:8px">${a.time}</div>` : ''}
+      ${a.map ? `<div class="btns"><a class="btn" href="${a.map}" target="_blank" rel="noopener">${pin}Venue</a></div>` : ''}</div></div>`;
+  }).join('');
   $('#phones').innerHTML = CONFIG.phones.map(n => `<a href="tel:+91${n}">+91 ${n.replace(/(\d{5})(\d{5})/, '$1 $2')}</a>`).join(' &nbsp;·&nbsp; ');
 
   /* ---------- painted clouds ---------- */
@@ -502,19 +515,24 @@ const CONFIG = {
   document.querySelectorAll('.rv, #verse').forEach(n => io.observe(n));
 
   /* ---------- countdown ---------- */
-  const cells = [...document.querySelectorAll('#cd b')];
+  $('#cds').innerHTML = EVS.map(e => `<div class="cd-label">${e.title} · ${fmt(e.s, { day: 'numeric', month: 'long', year: 'numeric' })}</div>
+    <div class="cd"><div><b>00</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Minutes</span></div><div><b>00</b><span>Seconds</span></div></div>
+    <div class="cd-msg" hidden></div>`).join('');
+  const boxes = [...document.querySelectorAll('#cds .cd')];
   function tick() {
-    const ms = start - Date.now();
-    if (ms <= 0) {
-      $('#cd').hidden = true; const m = $('#cdMsg'); m.hidden = false;
-      m.textContent = Date.now() < end.getTime() + 12 * 36e5 ? 'Today is the day!' : 'Thank you for celebrating with us.';
-      return clearInterval(cdTimer);
-    }
-    const s = Math.floor(ms / 1000);
-    [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
-      .forEach((v, i) => cells[i].textContent = String(v).padStart(2, '0'));
+    EVS.forEach((e, i) => {
+      const box = boxes[i], ms = e.s - Date.now();
+      if (ms <= 0) {
+        box.hidden = true; const m = box.nextElementSibling; m.hidden = false;
+        m.textContent = Date.now() < e.en.getTime() + 12 * 36e5 ? 'Today is the day!' : 'Thank you for celebrating with us.';
+        return;
+      }
+      const s = Math.floor(ms / 1000), cells = box.querySelectorAll('b');
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+        .forEach((v, k) => cells[k].textContent = String(v).padStart(2, '0'));
+    });
   }
-  const cdTimer = setInterval(tick, 1000); tick();
+  setInterval(tick, 1000); tick();
 
   /* ---------- petals + butterflies (canvas) ---------- */
   const cv = $('#fx'), cx2 = cv.getContext('2d');
